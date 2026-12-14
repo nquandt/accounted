@@ -22,9 +22,9 @@ ACCOUNT_CATEGORIES = (SIGNUP, RESET, SECURITY, RECEIPT, TERMS)
 
 _PATTERNS: dict[str, list[str]] = {
     SIGNUP: [
-        r"\bwelcome\b", r"\bverify (your )?(e-?mail|account|address)",
-        r"\bconfirm (your )?(e-?mail|account|registration|sign ?up|subscription|address)",
-        r"\bactivate (your )?account", r"\baccount (activation|created|confirmation)",
+        r"\bwelcome\b", r"\bverify (your )?([\w.-]+ )?(e-?mail|account|address)",
+        r"\bconfirm (your )?([\w.-]+ )?(e-?mail|account|registration|sign ?up|subscription|address)",
+        r"\bactivate (your )?([\w.-]+ )?account", r"\baccount (activation|created|confirmation)",
         r"\bthanks? (you )?for (signing up|registering|joining|creating)",
         r"\b(complete|finish) (your )?(registration|sign ?up)", r"\byour new .{0,20}account",
         r"\bemail (address )?verification", r"\bwillkommen\b", r"\bbienvenid[oa]s?\b",

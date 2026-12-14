@@ -18,6 +18,9 @@ def test_sender_aliases():
 def test_classify():
     assert detect.SIGNUP in detect.classify("Welcome to Foo!", False)
     assert detect.SIGNUP in detect.classify("Please verify your email address", False)
+    assert detect.SIGNUP in detect.classify("Confirm your MySpace account", False)
+    assert detect.SIGNUP in detect.classify("Verify your Reddit email address", False)
+    assert detect.SIGNUP in detect.classify("Activate your Acme account", False)
     assert detect.RESET in detect.classify("Reset your password", False)
     assert detect.SECURITY in detect.classify("New sign-in to your account", False)
     assert detect.RECEIPT in detect.classify("Your receipt from Foo", False)

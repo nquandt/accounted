@@ -70,6 +70,9 @@ def test_service_details(conn, mbox, proton_csv):
     assert dbx["in_password_manager"] == 1
     assert "mail" in loads(dbx["sources"], []) and "password_manager" in loads(dbx["sources"], [])
 
+    ms = conn.execute("SELECT category_counts FROM services WHERE domain='myspace.com'").fetchone()
+    assert loads(ms[0], {}).get("signup") == 1
+
     unknown = conn.execute("SELECT * FROM services WHERE domain='tinyrecipe-example-app.com'").fetchone()
     assert unknown["name"] == "Tiny Recipe App" and unknown["jdm_url"] is None
 
