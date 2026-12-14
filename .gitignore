@@ -5,13 +5,33 @@ __pycache__/
 build/
 dist/
 .pytest_cache/
-# Never commit real data
+
+# ---- Never commit real data -------------------------------------------
+# Mail exports
 *.mbox
-!tests/fixtures/*.mbox
+*.mbx
 *.eml
+*.zip
+Takeout/
+# Password-manager / browser exports and scan exports
+*.csv
+# delistd exports and any other JSON you drop here
+*.json
+# footprint data (normally lives outside the repo, but just in case)
 *.sqlite
 *.sqlite3
 *.db
+*.db-wal
+*.db-shm
 profile.enc
-*.csv
+drafts/
+# Proton Bridge certificate, keys
+*.pem
+*.key
+.env
+
+# ---- ...except the synthetic fixtures and vendored public data --------
+!tests/fixtures/*.mbox
 !tests/fixtures/*.csv
+!tests/fixtures/*.json
+!src/footprint/data/*.json

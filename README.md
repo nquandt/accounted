@@ -127,7 +127,7 @@ footprint scan tests/fixtures/synthetic.mbox --passwords tests/fixtures/proton_p
 Then point it at your own exports:
 
 ```bash
-footprint scan ~/Downloads/takeout-2026.zip ~/Mail/proton-export/ --passwords ~/Downloads/proton_pass.csv --me old.address@gmail.com --me new.address@proton.me
+footprint scan ~/Downloads/takeout-2026.zip ~/Mail/proton-export/ --passwords ~/Downloads/proton_pass.csv --me old.address@example.com --me new.address@example.org
 ```
 
 ```bash
