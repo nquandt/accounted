@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "footprint"
+version = "0.1.0"
+description = "Local-only tool to find your old online accounts and track their deletion."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+# Exact pins. Transitive pins live in requirements.lock.
+dependencies = [
+    "tldextract==5.4.0",
+    "cryptography==51.0.1",
+    "platformdirs==4.14.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+footprint = "footprint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+footprint = ["data/*.json", "data/JDM-LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

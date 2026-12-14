@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# Never commit real data
+*.mbox
+!tests/fixtures/*.mbox
+*.eml
+*.sqlite
+*.sqlite3
+*.db
+profile.enc
+*.csv
+!tests/fixtures/*.csv

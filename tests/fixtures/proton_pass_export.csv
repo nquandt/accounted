@@ -1,0 +1,5 @@
+type,name,url,email,username,password,note,totp,createTime,modifyTime,vault
+login,LinkedIn,https://www.linkedin.com/login,alex.example@example.com,,hunter2-FAKE,,,1284000000,1600000000,Personal
+login,GitHub,https://github.com/login,alex@example.org,alex-example,FAKE-pass-1,,,1500000000,1500000000,Personal
+login,Dropbox,"https://www.dropbox.com, https://dropbox.com",alex.example@example.com,,FAKE-pass-2,,,1330000000,1330000000,Personal
+note,Wifi,,,,,"not a login",,1500000000,1500000000,Personal
