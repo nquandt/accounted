@@ -11,6 +11,7 @@ Run:  python tests/fixtures/make_fixture.py
 from __future__ import annotations
 
 import base64
+import json
 from email.header import Header
 from email.utils import format_datetime
 from datetime import datetime, timezone
@@ -144,6 +145,61 @@ forum.example-oldboard.net,https://forum.example-oldboard.net/login,alexx,FAKE-p
 """
 
 
+def _broker(bid, name, site, stage, sent, resp=None, rtype=None, confirm=None, form=None, req_status="sent",
+            past=False):
+    b = {
+        "broker_id": bid, "broker_name": name, "broker_email": f"privacy@{site}", "broker_website": f"https://www.{site}",
+        "pipeline_status": stage, "past_deadline": past,
+        "requests": [{
+            "sent_at": sent, "recipient": f"privacy@{site}", "template": "ccpa", "legal_basis": "CCPA",
+            "status": req_status, "sent_manually": False,
+            "reconstructed_subject": "Request to delete personal information",
+            "reconstructed_body": "SECRET-LETTER-BODY Alex Example 1 Example Street",
+        }],
+        "responses": [],
+    }
+    if not stage:
+        del b["pipeline_status"]
+    if resp:
+        b["responses"].append({
+            "received_at": resp, "type": rtype, "from": f"privacy@{site}", "subject": "Re: your request",
+            "confidence": 0.9, "body": "SECRET-REPLY-BODY Dear Alex Example", "needs_review": False,
+            **({"confirm_url": confirm} if confirm else {}), **({"form_url": form} if form else {}),
+        })
+    return b
+
+
+# Shape of `delistd export --format json` (internal/evidence/evidence.go), invented data.
+DELISTD_EXPORT = {
+    "generated_at": "2026-12-10T09:00:00Z",
+    "profile_id": "default",
+    "data_subject": {
+        "full_name": "Alex Example", "email": ME_NEW, "date_of_birth": "1990-01-01",
+        "phone": "+1 555 0100", "address": "1 Example Street, Exampletown",
+    },
+    "brokers": [
+        _broker("spokeo", "Spokeo", "spokeo.com", "confirmed", "2026-07-01T10:00:00Z",
+                "2026-08-01T10:00:00Z", "success"),
+        _broker("intelius", "Intelius", "intelius.com", "no_data_held", "2026-11-01T10:00:00Z",
+                "2026-12-01T10:00:00Z", "no_data_held"),
+        _broker("been-verified", "BeenVerified", "beenverified.com", "awaiting_confirmation",
+                "2026-11-20T10:00:00Z", "2026-11-21T10:00:00Z", "confirmation_required",
+                confirm="https://www.beenverified.com/confirm/abc123"),
+        _broker("whitepages", "Whitepages", "whitepages.com", "form_required", "2026-11-20T10:00:00Z",
+                "2026-11-22T10:00:00Z", "form_required", form="https://www.whitepages.com/suppression-requests"),
+        _broker("peoplefinders", "PeopleFinders", "peoplefinders.com", "awaiting_captcha", "2026-11-25T10:00:00Z"),
+        _broker("radaris", "Radaris", "radaris.com", "email_sent", "2026-12-01T10:00:00Z"),
+        _broker("mylife", "MyLife", "mylife.com", "rejected", "2026-09-01T10:00:00Z",
+                "2026-09-10T10:00:00Z", "rejected"),
+        _broker("oldbroker", "Old Broker", "oldbroker-example.com", "", "2026-10-01T10:00:00Z", req_status="failed"),
+        _broker("slowbroker", "Slow Broker", "slowbroker-example.com", "awaiting_response", "2026-09-01T10:00:00Z",
+                past=True),
+    ],
+    "summary": {"total_requests": 9, "sent": 8, "failed": 1, "brokers_contacted": 9, "brokers_responded": 5,
+                "past_deadline_no_reply": ["slowbroker"]},
+}
+
+
 def main(out_dir: Path = HERE) -> None:
     mbox = build_mbox()
     # Re-use the same Message-ID for the duplicate (the copy of MESSAGES[0]).
@@ -152,6 +208,8 @@ def main(out_dir: Path = HERE) -> None:
     (out_dir / "synthetic.mbox").write_text(mbox, encoding="utf-8", newline="\n")
     (out_dir / "proton_pass_export.csv").write_text(PROTON_PASS_CSV, encoding="utf-8", newline="\n")
     (out_dir / "chrome_passwords.csv").write_text(CHROME_CSV, encoding="utf-8", newline="\n")
+    (out_dir / "delistd_export.json").write_text(json.dumps(DELISTD_EXPORT, indent=2) + "\n", encoding="utf-8",
+                                                 newline="\n")
     print(f"Wrote {len(MESSAGES)} messages")
 
 

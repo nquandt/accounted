@@ -1,0 +1,17 @@
+{% for it in items %}
+<tr id="item-{{ it.id }}">
+  <td><a href="/items/{{ it.id }}">{{ it.title }}</a>{% if it.domain and it.domain != it.title %} <span class="muted">{{ it.domain }}</span>{% endif %}{% if it.needs_manual %} <span class="tag" title="Needs you: login, form, CAPTCHA or ID check">manual</span>{% endif %}</td>
+  <td>{{ KIND_LABELS[it.kind] }}</td>
+  <td>{{ it.priority }}</td>
+  <td>
+    <select name="status" aria-label="status" hx-post="/items/{{ it.id }}/status" hx-vals='{"row": "1"}' hx-target="closest tr" hx-swap="outerHTML">
+      {% for s in STATUSES %}<option value="{{ s }}" {% if it.status == s %}selected{% endif %}>{{ STATUS_LABELS[s] }}</option>{% endfor %}
+    </select>
+  </td>
+  <td>{% if it.status == 'confirmed_deleted' and it.recheck_on %}re-check on {{ it.recheck_on }}{% elif it.due_on %}follow up {{ it.due_on }}{% endif %}</td>
+  <td>{% if it.link %}<a href="{{ it.link }}" target="_blank" rel="noopener noreferrer">open ↗</a>{% endif %}</td>
+  <td class="notes">{{ it.notes[:60] }}{% if it.notes|length > 60 %}…{% endif %}</td>
+</tr>
+{% else %}
+<tr><td colspan="7" class="muted">No items match.</td></tr>
+{% endfor %}

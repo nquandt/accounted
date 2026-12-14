@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Tracker · footprint{% endblock %}
+{% block content %}
+<h1>Tracker</h1>
+<form class="filters" method="get" action="/items" hx-get="/items/rows" hx-target="#rows" hx-trigger="change, input changed delay:300ms from:input[name=q]">
+  <select name="kind"><option value="">all types</option>{% for k in KINDS %}<option value="{{ k }}" {% if f.kind == k %}selected{% endif %}>{{ KIND_LABELS[k] }}</option>{% endfor %}</select>
+  <select name="status"><option value="">any status</option>{% for s in STATUSES %}<option value="{{ s }}" {% if f.status == s %}selected{% endif %}>{{ STATUS_LABELS[s] }}</option>{% endfor %}</select>
+  <label><input type="checkbox" name="open" value="1" {% if f.open_only %}checked{% endif %}> open only</label>
+  <input type="search" name="q" placeholder="search" value="{{ f.query or '' }}">
+  <button>Filter</button>
+  <a href="/items.csv?{{ qs }}">Export CSV</a>
+</form>
+<table>
+<thead><tr><th>Item</th><th>Type</th><th>Prio</th><th>Status</th><th>Due / re-check</th><th>Link</th><th>Notes</th></tr></thead>
+<tbody id="rows">{% include "_rows.html" %}</tbody>
+</table>
+
+<section class="tools">
+  <div>
+    <h3>Add</h3>
+    <form method="post" action="/items/sync"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Add accounts from scan results</button></form>
+    <form method="post" action="/items/defaults"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Add credit-freeze &amp; identity tasks</button></form>
+    <form method="post" action="/items/new" class="stack">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <select name="kind"><option value="manual">Manual task</option><option value="google_results">Google "Results about you" removal</option></select>
+      <input name="title" placeholder="title">
+      <input name="link" placeholder="link (for Google results: the result's URL)">
+      <input name="action" placeholder="what to do (optional)">
+      <button>Add item</button>
+    </form>
+  </div>
+  <div>
+    <h3>Import delistd</h3>
+    <p class="muted">In delistd run <code>delistd export --format json -o delistd.json</code> (or History → Export evidence), then upload it here. Only broker names, stages, dates and links are read; your personal details and letters in that file are ignored.</p>
+    <form method="post" action="/import-delistd?csrf={{ csrf }}" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".json,application/json" required>
+      <button>Import</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,263 @@
+{
+  "generated_at": "2026-12-10T09:00:00Z",
+  "profile_id": "default",
+  "data_subject": {
+    "full_name": "Alex Example",
+    "email": "alex@example.org",
+    "date_of_birth": "1990-01-01",
+    "phone": "+1 555 0100",
+    "address": "1 Example Street, Exampletown"
+  },
+  "brokers": [
+    {
+      "broker_id": "spokeo",
+      "broker_name": "Spokeo",
+      "broker_email": "privacy@spokeo.com",
+      "broker_website": "https://www.spokeo.com",
+      "pipeline_status": "confirmed",
+      "past_deadline": false,
+      "requests": [
+        {
+          "sent_at": "2026-07-01T10:00:00Z",
+          "recipient": "privacy@spokeo.com",
+          "template": "ccpa",
+          "legal_basis": "CCPA",
+          "status": "sent",
+          "sent_manually": false,
+          "reconstructed_subject": "Request to delete personal information",
+          "reconstructed_body": "SECRET-LETTER-BODY Alex Example 1 Example Street"
+        }
+      ],
+      "responses": [
+        {
+          "received_at": "2026-08-01T10:00:00Z",
+          "type": "success",
+          "from": "privacy@spokeo.com",
+          "subject": "Re: your request",
+          "confidence": 0.9,
+          "body": "SECRET-REPLY-BODY Dear Alex Example",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "broker_id": "intelius",
+      "broker_name": "Intelius",
+      "broker_email": "privacy@intelius.com",
+      "broker_website": "https://www.intelius.com",
+      "pipeline_status": "no_data_held",
+      "past_deadline": false,
+      "requests": [
+        {
+          "sent_at": "2026-11-01T10:00:00Z",
+          "recipient": "privacy@intelius.com",
+          "template": "ccpa",
+          "legal_basis": "CCPA",
+          "status": "sent",
+          "sent_manually": false,
+          "reconstructed_subject": "Request to delete personal information",
+          "reconstructed_body": "SECRET-LETTER-BODY Alex Example 1 Example Street"
+        }
+      ],
+      "responses": [
+        {
+          "received_at": "2026-12-01T10:00:00Z",
+          "type": "no_data_held",
+          "from": "privacy@intelius.com",
+          "subject": "Re: your request",
+          "confidence": 0.9,
+          "body": "SECRET-REPLY-BODY Dear Alex Example",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "broker_id": "been-verified",
+      "broker_name": "BeenVerified",
+      "broker_email": "privacy@beenverified.com",
+      "broker_website": "https://www.beenverified.com",
+      "pipeline_status": "awaiting_confirmation",
+      "past_deadline": false,
+      "requests": [
+        {
+          "sent_at": "2026-11-20T10:00:00Z",
+          "recipient": "privacy@beenverified.com",
+          "template": "ccpa",
+          "legal_basis": "CCPA",
+          "status": "sent",
+          "sent_manually": false,
+          "reconstructed_subject": "Request to delete personal information",
+          "reconstructed_body": "SECRET-LETTER-BODY Alex Example 1 Example Street"
+        }
+      ],
+      "responses": [
+        {
+          "received_at": "2026-11-21T10:00:00Z",
+          "type": "confirmation_required",
+          "from": "privacy@beenverified.com",
+          "subject": "Re: your request",
+          "confidence": 0.9,
+          "body": "SECRET-REPLY-BODY Dear Alex Example",
+          "needs_review": false,
+          "confirm_url": "https://www.beenverified.com/confirm/abc123"
+        }
+      ]
+    },
+    {
+      "broker_id": "whitepages",
+      "broker_name": "Whitepages",
+      "broker_email": "privacy@whitepages.com",
+      "broker_website": "https://www.whitepages.com",
+      "pipeline_status": "form_required",
+      "past_deadline": false,
+      "requests": [
+        {
+          "sent_at": "2026-11-20T10:00:00Z",
+          "recipient": "privacy@whitepages.com",
+          "template": "ccpa",
+          "legal_basis": "CCPA",
+          "status": "sent",
+          "sent_manually": false,
+          "reconstructed_subject": "Request to delete personal information",
+          "reconstructed_body": "SECRET-LETTER-BODY Alex Example 1 Example Street"
+        }
+      ],
+      "responses": [
+        {
+          "received_at": "2026-11-22T10:00:00Z",
+          "type": "form_required",
+          "from": "privacy@whitepages.com",
+          "subject": "Re: your request",
+          "confidence": 0.9,
+          "body": "SECRET-REPLY-BODY Dear Alex Example",
+          "needs_review": false,
+          "form_url": "https://www.whitepages.com/suppression-requests"
+        }
+      ]
+    },
+    {
+      "broker_id": "peoplefinders",
+      "broker_name": "PeopleFinders",
+      "broker_email": "privacy@peoplefinders.com",
+      "broker_website": "https://www.peoplefinders.com",
+      "pipeline_status": "awaiting_captcha",
+      "past_deadline": false,
+      "requests": [
+        {
+          "sent_at": "2026-11-25T10:00:00Z",
+          "recipient": "privacy@peoplefinders.com",
+          "template": "ccpa",
+          "legal_basis": "CCPA",
+          "status": "sent",
+          "sent_manually": false,
+          "reconstructed_subject": "Request to delete personal information",
+          "reconstructed_body": "SECRET-LETTER-BODY Alex Example 1 Example Street"
+        }
+      ],
+      "responses": []
+    },
+    {
+      "broker_id": "radaris",
+      "broker_name": "Radaris",
+      "broker_email": "privacy@radaris.com",
+      "broker_website": "https://www.radaris.com",
+      "pipeline_status": "email_sent",
+      "past_deadline": false,
+      "requests": [
+        {
+          "sent_at": "2026-12-01T10:00:00Z",
+          "recipient": "privacy@radaris.com",
+          "template": "ccpa",
+          "legal_basis": "CCPA",
+          "status": "sent",
+          "sent_manually": false,
+          "reconstructed_subject": "Request to delete personal information",
+          "reconstructed_body": "SECRET-LETTER-BODY Alex Example 1 Example Street"
+        }
+      ],
+      "responses": []
+    },
+    {
+      "broker_id": "mylife",
+      "broker_name": "MyLife",
+      "broker_email": "privacy@mylife.com",
+      "broker_website": "https://www.mylife.com",
+      "pipeline_status": "rejected",
+      "past_deadline": false,
+      "requests": [
+        {
+          "sent_at": "2026-09-01T10:00:00Z",
+          "recipient": "privacy@mylife.com",
+          "template": "ccpa",
+          "legal_basis": "CCPA",
+          "status": "sent",
+          "sent_manually": false,
+          "reconstructed_subject": "Request to delete personal information",
+          "reconstructed_body": "SECRET-LETTER-BODY Alex Example 1 Example Street"
+        }
+      ],
+      "responses": [
+        {
+          "received_at": "2026-09-10T10:00:00Z",
+          "type": "rejected",
+          "from": "privacy@mylife.com",
+          "subject": "Re: your request",
+          "confidence": 0.9,
+          "body": "SECRET-REPLY-BODY Dear Alex Example",
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "broker_id": "oldbroker",
+      "broker_name": "Old Broker",
+      "broker_email": "privacy@oldbroker-example.com",
+      "broker_website": "https://www.oldbroker-example.com",
+      "past_deadline": false,
+      "requests": [
+        {
+          "sent_at": "2026-10-01T10:00:00Z",
+          "recipient": "privacy@oldbroker-example.com",
+          "template": "ccpa",
+          "legal_basis": "CCPA",
+          "status": "failed",
+          "sent_manually": false,
+          "reconstructed_subject": "Request to delete personal information",
+          "reconstructed_body": "SECRET-LETTER-BODY Alex Example 1 Example Street"
+        }
+      ],
+      "responses": []
+    },
+    {
+      "broker_id": "slowbroker",
+      "broker_name": "Slow Broker",
+      "broker_email": "privacy@slowbroker-example.com",
+      "broker_website": "https://www.slowbroker-example.com",
+      "pipeline_status": "awaiting_response",
+      "past_deadline": true,
+      "requests": [
+        {
+          "sent_at": "2026-09-01T10:00:00Z",
+          "recipient": "privacy@slowbroker-example.com",
+          "template": "ccpa",
+          "legal_basis": "CCPA",
+          "status": "sent",
+          "sent_manually": false,
+          "reconstructed_subject": "Request to delete personal information",
+          "reconstructed_body": "SECRET-LETTER-BODY Alex Example 1 Example Street"
+        }
+      ],
+      "responses": []
+    }
+  ],
+  "summary": {
+    "total_requests": 9,
+    "sent": 8,
+    "failed": 1,
+    "brokers_contacted": 9,
+    "brokers_responded": 5,
+    "past_deadline_no_reply": [
+      "slowbroker"
+    ]
+  }
+}

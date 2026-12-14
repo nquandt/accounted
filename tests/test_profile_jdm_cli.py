@@ -103,5 +103,5 @@ def test_fixture_is_reproducible(tmp_path):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.main(tmp_path)
-    for name in ("synthetic.mbox", "proton_pass_export.csv", "chrome_passwords.csv"):
+    for name in ("synthetic.mbox", "proton_pass_export.csv", "chrome_passwords.csv", "delistd_export.json"):
         assert (tmp_path / name).read_bytes() == (FIXTURES / name).read_bytes(), name

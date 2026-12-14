@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Approve sending · footprint{% endblock %}
+{% block content %}
+<p><a href="/drafts">← Requests</a></p>
+<h1>Approve {{ items|length }} email(s)</h1>
+<p>These will be sent from <strong>{{ smtp_from or '(not set)' }}</strong> through <code>{{ host }}:{{ port }}</code> as soon as you approve. {{ remaining }} more may be sent in the next 24 hours.</p>
+{% if not smtp_ready %}<p class="warn">Your profile has no SMTP login yet. Run <code>footprint profile edit</code> and fill in smtp_from, smtp_username and smtp_password (for Proton: the Bridge credentials).</p>{% endif %}
+{% if items|length > remaining %}<p class="warn">That is more than the daily cap allows. Go back and select fewer.</p>{% endif %}
+{% for d, r in items %}
+<div class="email">
+  <div><strong>To:</strong> {{ r.to_addr }} · <strong>Subject:</strong> {{ r.subject }}</div>
+  <pre>{{ r.body }}</pre>
+</div>
+{% endfor %}
+<form method="post" action="/drafts/send">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% for d, r in items %}<input type="hidden" name="ids" value="{{ d.id }}">{% endfor %}
+  <label><input type="checkbox" name="confirm" value="yes" required> I have read these {{ items|length }} email(s) and approve sending them now.</label>
+  <p><button {% if not smtp_ready or items|length > remaining %}disabled{% endif %}>Approve and send {{ items|length }} email(s)</button></p>
+</form>
+{% endblock %}

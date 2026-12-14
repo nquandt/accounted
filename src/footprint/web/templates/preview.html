@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Draft #{{ d.id }} · footprint{% endblock %}
+{% block content %}
+<p><a href="/drafts#d{{ d.id }}">← Requests</a></p>
+<h1>Draft #{{ d.id }}: {{ d.service_name }}</h1>
+<div class="email">
+  <div><strong>From:</strong> {{ r.from_addr or '(your mail app decides)' }}</div>
+  <div><strong>To:</strong> {{ r.to_addr or '(no recipient yet)' }}</div>
+  <div><strong>Subject:</strong> {{ r.subject }}</div>
+  <pre>{{ r.body }}</pre>
+</div>
+<p><a href="{{ mailto }}">Open as a new message in your mail app (mailto)</a> <span class="muted">· then edit freely and send it yourself; click "I sent it myself" afterwards.</span></p>
+{% endblock %}

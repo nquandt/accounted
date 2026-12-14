@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Discovered · footprint{% endblock %}
+{% block content %}
+<h1>Discovered services</h1>
+<p class="muted">From <code>footprint scan</code>, ranked breached → payment → dormant → other → closed?.
+{% if show_all %}<a href="/services">Hide newsletter-only senders</a>{% else %}<a href="/services?all=1">Show newsletter-only senders too</a>{% endif %}</p>
+<table>
+<thead><tr><th>#</th><th>Priority</th><th>Service</th><th>First</th><th>Last</th><th>Msgs</th><th>PM</th><th>Delete</th><th>Why</th><th></th></tr></thead>
+<tbody>
+{% for r in rows %}
+<tr>
+  <td>{{ r.rank }}</td><td><span class="badge p-{{ r.priority }}">{{ r.priority }}</span></td>
+  <td>{{ r.name }} <span class="muted">{{ r.domain }}</span></td>
+  <td>{{ r.first_seen }}</td><td>{{ r.last_seen }}</td><td>{{ r.messages }}</td><td>{{ 'y' if r.in_password_manager else '' }}</td>
+  <td>{% if r.delete_url %}<a href="{{ r.delete_url }}" target="_blank" rel="noopener noreferrer">{{ r.difficulty or 'link' }} ↗</a>{% else %}<span class="muted">unknown</span>{% endif %}</td>
+  <td class="muted">{{ r.reason }}</td>
+  <td>{% if r.domain in tracked %}<span class="muted">tracked</span>{% else %}
+    <form method="post" action="/services/track"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="domain" value="{{ r.domain }}"><button class="small">track</button></form>{% endif %}</td>
+</tr>
+{% else %}
+<tr><td colspan="10" class="muted">Nothing yet. Run <code>footprint scan</code> on your mail exports.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

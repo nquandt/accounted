@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "footprint"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local-only tool to find your old online accounts and track their deletion."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,10 +14,14 @@ dependencies = [
     "tldextract==5.4.0",
     "cryptography==51.0.1",
     "platformdirs==4.14.10",
+    "starlette==1.10.0",
+    "uvicorn==0.56.0",
+    "jinja2==3.1.6",
+    "python-multipart==0.0.34",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==9.2.0"]
+dev = ["pytest==9.2.0", "httpx2==2.18.1"]
 
 [project.scripts]
 footprint = "footprint.cli:main"
@@ -26,7 +30,7 @@ footprint = "footprint.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-footprint = ["data/*.json", "data/JDM-LICENSE"]
+footprint = ["data/*.json", "data/JDM-LICENSE", "web/templates/*.html", "web/static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

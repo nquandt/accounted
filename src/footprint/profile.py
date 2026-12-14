@@ -42,6 +42,13 @@ class Profile:
     date_of_birth: str = ""
     country: str = "US"
     state: str = ""  # two-letter US state code; picks the deletion-request template
+    # Sending (Module 3). Proton Mail Bridge shows these under the account's
+    # "Mailbox details"; the Bridge password is not your Proton password.
+    smtp_from: str = ""
+    smtp_username: str = ""
+    smtp_password: str = ""
+
+    SECRET_FIELDS = ("smtp_password",)
 
     @classmethod
     def from_dict(cls, data: dict) -> "Profile":

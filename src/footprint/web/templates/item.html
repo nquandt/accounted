@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} · footprint{% endblock %}
+{% block content %}
+<p><a href="/items?open=1">← Tracker</a></p>
+<h1>{{ item.title }} <span class="badge s-{{ item.status }}">{{ STATUS_LABELS[item.status] }}</span></h1>
+<dl class="facts">
+  <dt>Type</dt><dd>{{ KIND_LABELS[item.kind] }}{% if item.domain %} · {{ item.domain }}{% endif %} · priority {{ item.priority }} · from {{ item.source }}</dd>
+  {% if item.action %}<dt>What to do</dt><dd>{{ item.action }}{% if item.needs_manual %} <span class="tag">manual</span>{% endif %}</dd>{% endif %}
+  {% if item.link %}<dt>Link</dt><dd><a href="{{ item.link }}" target="_blank" rel="noopener noreferrer">{{ item.link }}</a></dd>{% endif %}
+  {% if item.requested_on %}<dt>Requested</dt><dd>{{ item.requested_on }}</dd>{% endif %}
+  {% if item.due_on %}<dt>Follow up</dt><dd>{{ item.due_on }}</dd>{% endif %}
+  {% if item.recheck_on %}<dt>Re-check on</dt><dd>{{ item.recheck_on }}</dd>{% endif %}
+</dl>
+
+<form method="post" action="/items/{{ item.id }}/status" class="row">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <select name="status">{% for s in STATUSES %}<option value="{{ s }}" {% if item.status == s %}selected{% endif %}>{{ STATUS_LABELS[s] }}</option>{% endfor %}</select>
+  <label>re-check on <input type="date" name="recheck_on" value="{{ item.recheck_on or '' }}"></label>
+  <input name="note" placeholder="note for the history (optional)">
+  <button>Update</button>
+</form>
+
+<h2>Notes</h2>
+<form hx-post="/items/{{ item.id }}/notes" hx-trigger="input changed delay:800ms from:textarea, submit" hx-target="#saved">
+  <textarea name="notes" rows="5">{{ item.notes }}</textarea>
+  <button>Save notes</button> <span id="saved"></span>
+</form>
+
+{% if item.kind == 'account' %}
+<h2>Deletion request</h2>
+{% if drafts %}
+  <ul>{% for d in drafts %}<li><a href="/drafts#d{{ d.id }}">Draft #{{ d.id }}</a>: {{ d.status }}{% if d.sent_at %} on {{ d.sent_at[:10] }}{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+<form method="post" action="/drafts/new">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="item_id" value="{{ item.id }}">
+  <button>Draft a deletion request email</button>
+  <span class="muted">Use this when there is no delete button. Nothing is sent until you approve it.</span>
+</form>
+{% endif %}
+
+{% if service %}
+<h2>What the scan found</h2>
+<dl class="facts">
+  <dt>Seen</dt><dd>{{ (service.first_seen or '?')[:10] }} … {{ (service.last_seen or '?')[:10] }} ({{ service.message_count }} messages)</dd>
+  <dt>Signals</dt><dd>{{ signals or '–' }}</dd>
+  <dt>Your addresses</dt><dd>{{ addresses|join(', ') or '–' }}</dd>
+  <dt>Password manager</dt><dd>{{ 'yes' if service.in_password_manager else 'no' }}</dd>
+  {% for b in breaches %}<dt>Breach</dt><dd class="warn">{{ b.name }} ({{ b.date }}): {{ b.data[:6]|join(', ') }}</dd>{% endfor %}
+  {% if service.jdm_notes %}<dt>JustDeleteMe</dt><dd>{{ service.jdm_notes }}</dd>{% endif %}
+</dl>
+{% if evidence %}
+<table class="compact"><thead><tr><th>Date</th><th>Kind</th><th>Subject</th></tr></thead><tbody>
+{% for e in evidence %}<tr><td>{{ (e.date or '')[:10] }}</td><td>{{ e.category }}</td><td>{{ e.subject }}</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% endif %}
+
+<h2>History</h2>
+<ul class="history">{% for e in events %}<li><span class="muted">{{ e.at[:16].replace('T', ' ') }}</span> {% if e.from_status != e.to_status %}{{ STATUS_LABELS.get(e.from_status, '–') }} → {{ STATUS_LABELS.get(e.to_status, '') }}{% endif %} {{ e.note }}</li>{% endfor %}</ul>
+
+<form method="post" action="/items/{{ item.id }}/delete" class="danger">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><button>Delete this item</button>
+</form>
+{% endblock %}

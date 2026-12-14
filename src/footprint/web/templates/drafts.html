@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Deletion requests · footprint{% endblock %}
+{% block content %}
+<h1>Deletion requests</h1>
+<p class="muted">Drafts are rendered from your encrypted profile when you open them. Nothing is sent until you select drafts, review them and approve the batch.
+Sending allowance: <strong>{{ remaining }}</strong> of {{ cap }} left in the last 24 hours.
+{% if auto_template %}Your default letter: <strong>{{ auto_template }}</strong> (from your state in <a href="/settings">Settings</a>).{% endif %}</p>
+
+{% if eligible %}
+<div class="callout">
+  {{ eligible|length }} tracked account(s) have no self-serve delete button and no draft yet:
+  {% for it in eligible[:8] %}<a href="/items/{{ it.id }}">{{ it.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if eligible|length > 8 %}…{% endif %}
+  <form class="inline" method="post" action="/drafts/new-eligible"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Draft all {{ eligible|length }}</button></form>
+</div>
+{% endif %}
+
+<form method="post" action="/drafts/review" id="review"><input type="hidden" name="csrf" value="{{ csrf }}"></form>
+<table>
+<thead><tr><th></th><th>#</th><th>Service</th><th>To / account / username / letter</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>
+{% for d in drafts if d.status != 'discarded' %}
+<tr id="d{{ d.id }}">
+  <td>{% if d.status == 'draft' %}<input type="checkbox" name="ids" value="{{ d.id }}" form="review" aria-label="select draft {{ d.id }}">{% endif %}</td>
+  <td>{{ d.id }}</td>
+  <td>{{ d.service_name }}<br><span class="muted">{{ d.domain }}</span></td>
+  <td>
+    {% if d.status == 'draft' %}
+    <form method="post" action="/drafts/{{ d.id }}/edit" class="stack small">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input name="to_addr" type="email" value="{{ d.to_addr }}" placeholder="recipient (find it in the privacy policy)">
+      <input name="account_email" value="{{ d.account_email }}" placeholder="email on the account">
+      <input name="username" value="{{ d.username }}" placeholder="username (optional)">
+      <select name="template">{% for t in TEMPLATES %}<option value="{{ t }}" {% if d.template == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+      <button class="small">Save</button>
+    </form>
+    {% else %}
+      {{ d.to_addr }}<br><span class="muted">{{ d.account_email }}</span>
+    {% endif %}
+  </td>
+  <td><span class="badge d-{{ d.status }}">{{ d.status }}</span>{% if d.sent_at %}<br><span class="muted">{{ d.sent_at[:10] }}</span>{% endif %}{% if d.error %}<br><span class="warn">{{ d.error }}</span>{% endif %}</td>
+  <td class="actions">
+    <a href="/drafts/{{ d.id }}/preview">preview</a>
+    {% if d.status == 'draft' %}
+    <form method="post" action="/drafts/{{ d.id }}/eml"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="small">save .eml</button></form>
+    <form method="post" action="/drafts/{{ d.id }}/eml"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="open_app" value="1"><button class="small">open in mail app</button></form>
+    <form method="post" action="/drafts/{{ d.id }}/mark-sent"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="small">I sent it myself</button></form>
+    <form method="post" action="/drafts/{{ d.id }}/discard"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="small link">discard</button></form>
+    {% endif %}
+  </td>
+</tr>
+{% else %}
+<tr><td colspan="6" class="muted">No drafts. Open an account in the tracker and click "Draft a deletion request email".</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<p><button form="review">Review selected for sending…</button> <span class="muted">You will see every email in full before anything is sent.</span></p>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Next actions · footprint{% endblock %}
+{% block content %}
+<h1>Next 10 actions</h1>
+<p class="muted">
+{% for s in STATUSES %}{% if counts.get(s) %}<span class="badge s-{{ s }}">{{ STATUS_LABELS[s] }} {{ counts[s] }}</span> {% endif %}{% endfor %}
+{% if not total %}No items yet.{% endif %}
+</p>
+{% if not actions %}
+  <div class="empty">
+    <p>Nothing to do right now.</p>
+    <p>Get started: run <code>footprint scan</code>, then
+    <form class="inline" method="post" action="/items/sync"><input type="hidden" name="csrf" value="{{ csrf }}"><button>add discovered accounts</button></form>,
+    <form class="inline" method="post" action="/items/defaults"><input type="hidden" name="csrf" value="{{ csrf }}"><button>add credit-freeze &amp; identity tasks</button></form>,
+    or import delistd on the <a href="/items?kind=broker">tracker</a>.</p>
+  </div>
+{% else %}
+<table>
+<thead><tr><th>#</th><th>Item</th><th>Type</th><th>Status</th><th>What to do</th><th>Link</th></tr></thead>
+<tbody>
+{% for a in actions %}
+<tr>
+  <td>{{ loop.index }}</td>
+  <td><a href="/items/{{ a.item.id }}">{{ a.item.title }}</a>{% if a.item.needs_manual %} <span class="tag" title="Needs you: login, form, CAPTCHA or ID check">manual</span>{% endif %}</td>
+  <td>{{ KIND_LABELS[a.item.kind] }}</td>
+  <td><span class="badge s-{{ a.item.status }}">{{ STATUS_LABELS[a.item.status] }}</span></td>
+  <td>{{ a.reason }}</td>
+  <td>{% if a.item.link %}<a href="{{ a.item.link }}" target="_blank" rel="noopener noreferrer">open ↗</a>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+{% endblock %}

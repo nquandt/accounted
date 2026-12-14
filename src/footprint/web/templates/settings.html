@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Settings · footprint{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+<h2>Your state (encrypted profile)</h2>
+{% if prof %}
+<p class="muted">Picks the deletion-request letter. Current: <strong>{{ template }}</strong>.</p>
+<form method="post" action="/settings/state" class="row">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Country <input name="country" value="{{ prof.country }}" size="4"></label>
+  <label>US state <select name="state"><option value="">–</option>{% for s in states %}<option value="{{ s }}" {% if prof.state == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+  <button>Save</button>
+</form>
+{% else %}
+<p><a href="/unlock?next=/settings">Unlock your profile</a> to see or change your state.</p>
+{% endif %}
+
+<h2>Sending and reminders</h2>
+<p class="muted">Not personal, stored in the database. Your SMTP username, password and From address are in the encrypted profile (<code>footprint profile edit</code>).</p>
+<form method="post" action="/settings" class="stack narrow">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Daily send cap (rolling 24 h) <input name="daily_send_cap" value="{{ values.daily_send_cap }}"></label>
+  <label>SMTP host <input name="smtp_host" value="{{ values.smtp_host }}"></label>
+  <label>SMTP port <input name="smtp_port" value="{{ values.smtp_port }}"></label>
+  <label>Security <select name="smtp_security">{% for v in ['starttls', 'ssl'] %}<option {% if values.smtp_security == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+  <label>Bridge certificate file (optional) <input name="smtp_cafile" value="{{ values.smtp_cafile }}" placeholder="path to cert.pem exported from Bridge"></label>
+  <label>Re-check brokers after (days) <input name="broker_recheck_days" value="{{ values.broker_recheck_days }}"></label>
+  <label>Follow up on requests after (days) <input name="request_followup_days" value="{{ values.request_followup_days }}"></label>
+  <button>Save settings</button>
+</form>
+{% endblock %}

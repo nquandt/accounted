@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Unlock · footprint{% endblock %}
+{% block content %}
+<h1>Unlock your profile</h1>
+{% if not exists %}
+<p>No profile yet. Create one in a terminal with <code>footprint profile init</code>; it stores your name, state and SMTP login encrypted.</p>
+{% else %}
+<p class="muted">Your name and SMTP login are needed to render and send requests. The passphrase stays in this program's memory until you lock it or stop <code>footprint ui</code>.</p>
+<form method="post" action="/unlock" class="row">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="next" value="{{ next }}">
+  <input type="password" name="passphrase" autocomplete="current-password" placeholder="passphrase" required autofocus>
+  <button>Unlock</button>
+</form>
+{% endif %}
+{% endblock %}
